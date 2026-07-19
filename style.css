@@ -1,0 +1,162 @@
+/* 모든 요소에 border-box 박스 모델 적용 */
+* {
+  box-sizing: border-box;
+}
+
+/* 페이지 전체를 어두운 배경으로 하고 콘텐츠를 화면 중앙에 배치 */
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #1e1e2e;
+  font-family: "Segoe UI", "Malgun Gothic", sans-serif;
+  color: #f0f0f0;
+}
+
+/* 제목, 점수판, 캔버스를 세로로 쌓는 전체 래퍼 */
+.game-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+h1 {
+  margin: 0;
+  font-size: 28px;
+  letter-spacing: 2px;
+}
+
+/* 점수 / 최고 점수 박스를 가로로 나열 */
+.score-board {
+  display: flex;
+  gap: 24px;
+}
+
+.score-box {
+  background: #2a2a3d;
+  border-radius: 8px;
+  padding: 8px 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 90px;
+}
+
+.score-box .label {
+  font-size: 12px;
+  color: #9a9ab0;
+}
+
+.score-box span:last-child {
+  font-size: 20px;
+  font-weight: bold;
+}
+
+/* 난이도 선택 셀렉트박스와 일시정지 버튼을 담는 컨트롤 행 */
+.controls {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.controls label {
+  font-size: 14px;
+  color: #9a9ab0;
+}
+
+#difficulty {
+  padding: 6px 10px;
+  border-radius: 6px;
+  border: 1px solid #4caf50;
+  background: #2a2a3d;
+  color: #f0f0f0;
+  font-size: 14px;
+}
+
+#difficulty:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+#pause-btn {
+  padding: 6px 16px;
+  font-size: 14px;
+  border: none;
+  border-radius: 6px;
+  background: #ff9800;
+  color: #fff;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+#pause-btn:hover {
+  background: #fb8c00;
+}
+
+#pause-btn.hidden {
+  display: none;
+}
+
+/* 캔버스 위에 오버레이를 절대 위치로 겹치기 위한 기준 컨테이너 */
+.canvas-wrapper {
+  position: relative;
+  width: 400px;
+  height: 400px;
+}
+
+#game-canvas {
+  background: #12121c;
+  border: 3px solid #4caf50;
+  border-radius: 6px;
+  display: block;
+}
+
+/* 게임 시작 전 / 게임 오버 시 캔버스 위를 덮는 반투명 오버레이 */
+.overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.75);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  border-radius: 6px;
+  text-align: center;
+  padding: 20px;
+}
+
+/* 게임 진행 중에는 오버레이를 숨김 (main.js에서 토글) */
+.overlay.hidden {
+  display: none;
+}
+
+#overlay-message {
+  font-size: 18px;
+  margin: 0;
+  white-space: pre-line;
+}
+
+#action-btn {
+  padding: 10px 24px;
+  font-size: 16px;
+  border: none;
+  border-radius: 6px;
+  background: #4caf50;
+  color: #fff;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+#action-btn:hover {
+  background: #43a047;
+}
+
+.hint {
+  font-size: 13px;
+  color: #9a9ab0;
+  margin: 0;
+}
